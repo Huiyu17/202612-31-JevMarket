@@ -1,0 +1,42 @@
+{
+  "version": "attribution-stage1-v1",
+  "reaction_version": "reaction-close-v1",
+  "timezone": "America/New_York",
+  "history_messages": 8,
+  "history_chars": 6000,
+  "turn_chars": 1500,
+  "inject_legacy_ai_summaries": false,
+  "min_abs_return_pct": 0.3,
+  "min_sentiment_confidence": 0.55,
+  "concurrent_before_seconds": 7200,
+  "max_concurrent_news": 5,
+  "reaction_minutes": [5, 30],
+  "volume_history_sessions": 5,
+  "finalize_batch": 200,
+  "close_settle_seconds": 120,
+  "glossary": {
+    "significance": {"en": "Importance score", "zh": "重要性评分"},
+    "significance_help": {"en": "Importance of the news itself; this does not measure a price effect.", "zh": "新闻本身的重要程度，不代表价格影响。"},
+    "reaction": {"en": "Market reaction", "zh": "市场反应"},
+    "unavailable": {"en": "AI interpretation temporarily unavailable", "zh": "AI 解读暂不可用"},
+    "legacy": {"en": "Legacy conversation · excluded from AI context", "zh": "旧对话 · 不再发给模型"},
+    "unverified_source": {"en": "Source unverified", "zh": "来源未验证"},
+    "original_source": {"en": "Original source", "zh": "原始来源"}
+  },
+  "labels": {
+    "weak": {"en": "Limited", "zh": "有限"},
+    "medium": {"en": "Medium", "zh": "中等"},
+    "unclear": {"en": "Unclear", "zh": "尚不明确"},
+    "aligned": {"en": "Consistent", "zh": "一致"},
+    "diverged": {"en": "Divergent", "zh": "背离"},
+    "insufficient_data": {"en": "Insufficient data", "zh": "数据不足"},
+    "no_clear_reaction": {"en": "No clear reaction", "zh": "无明显反应"},
+    "low_confidence": {"en": "Low confidence", "zh": "情绪置信度不足"},
+    "moderate": {"en": "Moderate", "zh": "中等"},
+    "strong": {"en": "Strong", "zh": "强"}
+  },
+  "sources": {
+    "fiscal.ai": {"kind": "aggregator", "domains": ["fiscal.ai"]}
+  },
+  "publishers": {}
+}

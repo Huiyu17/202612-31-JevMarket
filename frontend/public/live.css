@@ -1,0 +1,52 @@
+#topbar{justify-content:space-between}.live-nav,.ranges,.picker,.language{display:flex;align-items:center;gap:8px}.language{margin-left:auto}
+.language button,.ranges button,.live-action{border:1px solid var(--line);border-radius:6px;padding:7px 10px;background:white}
+button[aria-pressed=true]{color:var(--blue);background:#eff5ff;border-color:#bad4fb}.live-action:hover{color:var(--blue)}
+#body .card{padding:18px;margin-bottom:16px}#body .card-heading{padding:0 0 12px;gap:8px;flex-wrap:wrap}#body .card-heading h2{margin:0}
+#notice:empty{display:none}#notice{padding:8px 12px;background:#fff4d6}.quote-main strong{font-size:30px}
+.live-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(240px,1fr);gap:16px}.live-grid>*{min-width:0}
+.price-chart{width:100%;height:auto;display:block}.price-chart text{font:12px system-ui;fill:#536177}.quote-strip{margin-bottom:16px}
+.feed-item{display:block;width:100%;text-align:left;padding:12px;margin-top:10px;border:1px solid var(--line);border-left:4px solid #98a2b3;border-radius:8px;line-height:1.5;overflow-wrap:anywhere}.feed-item strong{display:block;margin:5px 0}
+.feed-item.sentiment-positive{background:#effaf4;border-left-color:#087950}.feed-item.sentiment-negative{background:#fff1f3;border-left-color:#b43248}
+.feed-item[aria-pressed=true]{color:var(--text);outline:2px solid var(--blue);outline-offset:-2px}.feed-item:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.news-signal{font-weight:600}.reading-label{display:inline-block;margin-left:12px;color:var(--blue);font-size:12px;font-weight:600}
+.news-filter{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.news-analysis{display:flex;gap:24px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--line);margin-bottom:0}.news-analysis dt{font-size:12px;color:var(--muted);margin-bottom:6px}.news-analysis dd{margin:0;font-size:18px;font-weight:600}
+.live-meta{color:var(--muted);font-size:12px}.positive{color:#087950}.negative{color:#b43248}.settings-list{display:grid;gap:8px}
+.settings-list li,.health-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.mobile-select{display:none}.details{white-space:pre-line}.ranges{flex-wrap:wrap}
+@media(max-width:850px){.live-grid{grid-template-columns:1fr}.mobile-select{display:inline-block}.topbar .picker{min-width:0}.topbar #stock-picker{min-width:68px}.topbar{padding:0 8px;gap:6px}.topbar select{max-width:31vw}.language{gap:2px}.language button{padding:5px}.brand{padding:10px}.live-nav{gap:4px}}
+/* Live chart sizing and bounded news navigation. */
+#body .chart-card{min-height:0;overflow:visible}.chart-scroll{overflow-x:auto}.chart-scroll .price-chart{min-width:730px}.chart-scroll-hint{display:none;margin:8px 0 0}.news-pages{margin-top:14px;justify-content:space-between}
+.live-grid>div:last-child{position:sticky;top:calc(var(--topbar) + 16px);align-self:start}#article-detail{max-height:calc(100vh - var(--topbar) - 32px);overflow:auto;scroll-margin-top:calc(var(--topbar) + 16px)}#back-news{display:none}
+@media(max-width:850px){.live-grid>div:last-child{position:static}#article-detail{max-height:none}#back-news{display:inline-block;margin-bottom:12px}.chart-scroll-hint{display:block}}
+/* OHLC stays in the header; only news has a floating card. */
+#body .chart-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:4px}
+.chart-heading p{margin:4px 0 0}.chart-heading .ranges{justify-content:flex-end;max-width:390px}
+.chart-legend{grid-column:1/-1;min-width:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:0;min-height:20px;margin:2px 0 4px;font-size:12px;line-height:20px;font-variant-numeric:tabular-nums;letter-spacing:0;color:#475569}
+.chart-legend time,.legend-field{white-space:nowrap}.legend-change{font-weight:600}
+.candle-wrap{position:relative;isolation:isolate}.candle{cursor:crosshair}.news-marker{cursor:pointer}
+.price-chart .candle:focus .candle-hit{fill:transparent;stroke:none}
+.candle:focus-visible,.news-marker:focus-visible{outline:none}.candle:focus-visible .candle-body{stroke:var(--blue);stroke-width:1}.news-marker:focus-visible .news-dot{stroke:var(--blue);stroke-width:3}
+.chart-grid{stroke:#e6ebf2;stroke-width:1}
+.chart-crosshair{pointer-events:none}.chart-crosshair[hidden]{display:none}
+.chart-crosshair line{stroke:#64748b;stroke-width:1;stroke-dasharray:3 4;opacity:.5}
+.news-anchor{stroke:rgba(100,116,139,.25);stroke-width:1;stroke-dasharray:3 5;transition:stroke 160ms ease,stroke-width 160ms ease;pointer-events:none}
+.news-marker.is-active .news-anchor{stroke:var(--news-color);stroke-width:1.5}
+.news-dot{opacity:.8;transition:opacity 160ms ease;pointer-events:none}.news-marker.is-active .news-dot{opacity:1}
+.price-chart .marker-count{fill:white;font-size:8px;font-weight:700;pointer-events:none}
+.news-popover{position:absolute;z-index:4;box-sizing:border-box;width:280px;max-width:280px;padding:8px 10px;background:linear-gradient(135deg,rgba(255,255,255,.38),rgba(239,246,255,.12));backdrop-filter:blur(6px) saturate(135%);-webkit-backdrop-filter:blur(6px) saturate(135%);border:1px solid rgba(148,163,184,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 3px 12px rgba(15,23,42,.04);border-radius:8px;text-shadow:0 0 6px rgba(255,255,255,.9);color:#0f172a;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.news-popover[hidden]{display:none}.news-popover-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;font-size:10px;color:#64748b}.news-position{margin-left:5px;font-variant-numeric:tabular-nums}.news-card-actions{display:flex;gap:3px}.news-card-actions button{display:grid;place-items:center;border:0;background:transparent;color:#475569;font:16px/18px system-ui;width:20px;height:20px;padding:0}.news-card-actions button:hover{background:rgba(255,255,255,.3);border-radius:4px}.news-card-actions button:disabled{opacity:.3}
+.chart-story{display:grid;gap:4px;text-align:left;width:100%;border:0;padding:0;background:transparent;text-shadow:inherit}
+.chart-story-meta{display:flex;flex-wrap:wrap;gap:2px 8px;font-size:11px}.chart-story strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:12px;line-height:17px;font-weight:600}.chart-story:hover strong,.chart-story:focus-visible strong{text-decoration:underline;text-underline-offset:2px}
+.chart-story time{color:#64748b;font-size:10px}.chart-story .positive{color:#087950}.chart-story .negative{color:#b43248}.chart-story .neutral{color:#2563eb}
+.chart-scroll-hint{display:block}.price-axis{position:absolute;left:0;top:0;width:56px;height:315px;z-index:1;background:white;pointer-events:none}.price-axis text{font:12px system-ui;fill:#536177}
+@supports not ((backdrop-filter:blur(8px)) or (-webkit-backdrop-filter:blur(8px))){.news-popover{background:rgba(239,246,255,.22)}}
+@media(max-width:1100px){#body .chart-heading{grid-template-columns:minmax(0,1fr)}.chart-heading .ranges{grid-row:3;justify-content:flex-start;max-width:none}}
+@media(prefers-reduced-motion:reduce){.news-anchor,.news-dot{transition:none}}
+
+.chart-time-axis{position:absolute;left:58px;right:8px;top:298px;height:17px;z-index:2;display:flex;justify-content:space-between;gap:8px;background:white;color:#536177;font:12px/17px system-ui;font-variant-numeric:tabular-nums;pointer-events:none}.chart-time-axis time{white-space:nowrap}.chart-time-axis [hidden]{display:none}
+
+.chart-volume-label{position:absolute;left:58px;top:236px;z-index:2;background:white;color:#536177;font:12px/17px system-ui;pointer-events:none}
+
+/* Keep dense candles crisp through the glass instead of changing chart layout. */
+.news-popover[data-over-candles="true"]{background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(239,246,255,.04));backdrop-filter:blur(.5px) saturate(110%);-webkit-backdrop-filter:blur(.5px) saturate(110%)}

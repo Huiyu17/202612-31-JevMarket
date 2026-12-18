@@ -1,0 +1,2 @@
+# Optional dependency on the private VM serving the Cloud Run reader origin.
+PyJWT[crypto]==2.15.1

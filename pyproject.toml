@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jevmarket"
+version = "0.1.0"
+description = "Market dashboard for Alpaca prices and confidence-ranked Jev news"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dynamic = ["dependencies"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+jevmarket = ["attribution_config.json"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements/pipeline.txt"]}
+
+[tool.setuptools.data-files]
+"share/jevmarket/frontend" = ["frontend/public/index.html", "frontend/public/insight-app.js", "frontend/public/live-ui.js", "frontend/public/live-chart.js", "frontend/public/insight.css", "frontend/public/locale.js", "frontend/public/live.css"]
+
+# Backend coverage: every module under src/jevmarket counts, including ones no test imports.
+[tool.coverage.run]
+branch = true
+source = ["src/jevmarket"]
+relative_files = true
+
+[tool.coverage.report]
+exclude_also = ['if __name__ == "__main__":']
+show_missing = true
+skip_empty = true
+
+# Static checks gate real defects (pyflakes and syntax), not formatting style.
+[tool.ruff]
+target-version = "py312"
+extend-exclude = ["legacy"]
+
+[tool.ruff.lint]
+select = ["F", "E9"]
