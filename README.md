@@ -4,6 +4,8 @@
 
 Hoi Yan Lo, Huiyu Yang and Yihan Wu
 
+[Final report](https://www.graphen.ai/course/bigdata/reports/202612-31.pdf) · [Slides](https://www.graphen.ai/course/bigdata/pptslides/202612-31.ppt) · [Video](https://www.youtube.com/watch?v=fphoPOdITZk) · [Course project index](https://www.ee.columbia.edu/~cylin/course/bigdata/projects/)
+
 JevMarket puts company news, price candles and volume on one timeline. Select a marker to see the article revision, its source, and Jev's estimates of sentiment and importance. Ask AI uses the selected evidence and price measurements to explain possible connections. Timing alone cannot establish why a price moved.
 
 ## Try the workspace
